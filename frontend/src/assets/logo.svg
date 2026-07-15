@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+    <defs>
+        <!-- Background Gradient: Professional Trust Blue -->
+        <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#1E3A8A" />
+            <stop offset="100%" stop-color="#3B82F6" />
+        </linearGradient>
+        
+        <!-- Lens Glare Gradient -->
+        <linearGradient id="glassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.15"/>
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+        </linearGradient>
+    </defs>
+
+    <!-- App Icon Base -->
+    <rect width="100" height="100" rx="22" fill="url(#bgGrad)" />
+
+    <!-- Lens Background -->
+    <circle cx="44" cy="44" r="22" fill="url(#glassGrad)" />
+
+    <!-- The "Vista" (Mountains & Sun) -->
+    <!-- Sun -->
+    <circle cx="46" cy="32" r="4.5" fill="#FBBF24" />
+    
+    <!-- Mountain Peaks -->
+    <path d="M 26 56 L 38 38 L 46 48 L 56 32 L 62 46" 
+          fill="none" 
+          stroke="#93C5FD" 
+          stroke-width="4" 
+          stroke-linecap="round" 
+          stroke-linejoin="round" />
+          
+    <!-- Horizon Line -->
+    <line x1="25" y1="56" x2="63" y2="56" stroke="#BFDBFE" stroke-width="3" stroke-linecap="round" />
+
+    <!-- Magnifying Glass Frame -->
+    <circle cx="44" cy="44" r="22" fill="none" stroke="#FFFFFF" stroke-width="6" />
+
+    <!-- Magnifying Glass Handle -->
+    <line x1="59.5" y1="59.5" x2="78" y2="78" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" />
+    
+    <!-- Handle Accent -->
+    <line x1="66" y1="66" x2="74" y2="74" stroke="#93C5FD" stroke-width="2" stroke-linecap="round" />
+</svg>

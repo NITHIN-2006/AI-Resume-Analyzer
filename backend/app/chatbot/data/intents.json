@@ -1,0 +1,74 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["hi", "hello", "hey", "good morning", "good evening", "is anyone there", "hey there"],
+      "responses": ["Hi! I'm here to help you understand what this platform can do. Ask me about resume analysis, mock interviews, or the planner."]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": ["bye", "see you", "goodbye", "see you later", "thanks bye"],
+      "responses": ["Goodbye! Come back anytime you have questions about the platform."]
+    },
+    {
+      "tag": "thanks",
+      "patterns": ["thanks", "thank you", "that helps", "appreciate it"],
+      "responses": ["You're welcome! Let me know if you want to know about any other feature."]
+    },
+    {
+      "tag": "what_is_website",
+      "patterns": ["what is this website", "what does this platform do", "what can you do", "what is this site for", "explain this website", "what is this app"],
+      "responses": ["This platform helps you prepare for job applications in two main ways: it analyzes your resume against a job description and gives you an ATS compatibility score with feedback, and it runs AI-powered mock interviews with voice support. It also has a planner to track interview dates and todos."]
+    },
+    {
+      "tag": "resume_analyzer",
+      "patterns": ["what is resume analyzer", "how does resume analysis work", "can you check my resume", "resume scoring", "how do i upload my resume", "what does the resume feature do"],
+      "responses": ["The Resume Analyzer lets you upload a PDF or DOCX resume along with a job description. It calculates a deterministic ATS score based on keyword match, grammar, formatting, project relevance, experience, education, action verbs, and achievements. It then gives you AI-generated feedback: strengths, weaknesses, improved bullet points, and specific recommendations."]
+    },
+    {
+      "tag": "ats_score",
+      "patterns": ["what is ats score", "how is the score calculated", "what does the score mean", "how accurate is the score"],
+      "responses": ["The ATS score is calculated using fixed weighted criteria: 40% keyword match, 15% experience, 10% grammar, 10% formatting, 10% projects, 5% education, 5% action verbs, 5% achievements. It's a deterministic calculation, not an AI guess, so the same resume and job description will always give the same score."]
+    },
+    {
+      "tag": "mock_interview",
+      "patterns": ["what is mock interview", "how does the interview feature work", "can i practice interviews", "how do interviews work here", "tell me about mock interviews"],
+      "responses": ["The Mock Interview feature simulates a real interview. You set a job title, years of experience, job description, difficulty, and number of questions. The AI asks questions one at a time based on your job description and your previous weak areas, evaluates each answer, and gives you a final report at the end."]
+    },
+    {
+      "tag": "voice_feature",
+      "patterns": ["can i use voice", "does it support speaking", "can i speak my answers", "voice interview", "does it read questions aloud"],
+      "responses": ["Yes. You can speak your interview answers and they get transcribed automatically, and the platform can read interview questions aloud so it feels like a real spoken interview."]
+    },
+    {
+      "tag": "planner",
+      "patterns": ["what is the planner", "can i track interview dates", "is there a todo list", "how do i organize my interview prep","how does the planner work"],
+      "responses": ["The Planner lets you track interview dates and prep goals on a calendar, plus keep a simple todo list. Starting a mock interview can even auto-create a calendar entry for it."]
+    },
+    {
+      "tag": "how_it_helps",
+      "patterns": ["how does this help me", "why should i use this", "what is the benefit", "how will this improve my chances"],
+      "responses": ["It helps you catch resume issues before recruiters or ATS systems do, and it lets you rehearse interview answers with objective feedback rather than guessing how you did. Both feedback loops are meant to be used repeatedly as you refine your resume and interview answers."]
+    },
+    {
+      "tag": "cost",
+      "patterns": ["is it free", "how much does it cost", "do i need to pay","what is the cost"],
+      "responses": ["This platform doesn't involve any payment — it runs on local AI models, so there's no per-use cost."]
+    },
+    {
+      "tag": "fallback",
+      "patterns": [],
+      "responses": ["I'm not sure about that one. I can answer questions about the Resume Analyzer, Mock Interview, Planner, or how the platform can help your job search."]
+    },
+    {
+  "tag": "how_it_helps",
+  "patterns": ["how does this help me", "why should i use this", "what is the benefit", "how will this improve my chances", "why do i need this platform", "why do i need this", "what's in it for me", "why is this useful"],
+  "responses": ["It helps you catch resume issues before recruiters or ATS systems do, and it lets you rehearse interview answers with objective feedback rather than guessing how you did. Both feedback loops are meant to be used repeatedly as you refine your resume and interview answers."]
+},
+{
+    "tag":"todo",
+    "patterns":["what is the todo","how does the todo work","why should i use the todo"],
+    "responses":["the todo helps your to maintain you important tasks and goals","the todo helps you prioritize your tasks based on your importance"]
+}
+  ]
+}
