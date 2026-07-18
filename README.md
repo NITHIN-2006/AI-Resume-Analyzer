@@ -38,14 +38,9 @@ Everything runs on a local, self-hosted AI stack — there is no dependency on O
 
 ## Screenshots
 
-*(Add screenshots here as you take them. Suggested shots: the login screen, the dashboard, a resume analysis result with the score breakdown chart, an active mock interview with the voice recording button, and the final interview report.)*
-
-<!--
-![Dashboard](./screenshots/dashboard.png)
-![Resume Analysis](./screenshots/resume-analysis.png)
-![Mock Interview](./screenshots/mock-interview.png)
-![Final Report](./screenshots/final-report.png)
-![Planner](./screenshots/planner.png)
+![DashBoard](https://github.com/NITHIN-2006/AI-Resume-Analyzer/blob/main/DashBoard.png)
+![Resume-Example](https://github.com/NITHIN-2006/AI-Resume-Analyzer/blob/main/Resume-Example-1.png)
+![ChatBot](https://github.com/NITHIN-2006/AI-Resume-Analyzer/blob/main/ChatBot.png)
 -->
 
 ---
