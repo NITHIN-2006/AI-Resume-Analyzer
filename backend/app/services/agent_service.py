@@ -16,7 +16,6 @@ class AgentService:
     async def trigger_job_discovery(
         self, user_id: str, file_bytes: bytes, filename: str, content_type: str
     ) -> None:
-        """Send a resume to the CareerPilot n8n webhook to kick off the job discovery pipeline."""
         files = {"data0": (filename, file_bytes, content_type)}
         data = {"user_id": user_id}
         try:
@@ -28,17 +27,19 @@ class AgentService:
             raise AgentServiceError(f"Agent trigger failed: {exc}")
 
     async def get_matched_jobs(self, user_id: str) -> list[dict]:
-        """Read back jobs the n8n agent found for the candidate linked to this app user."""
+        """Find the candidate linked to this app user, then return their matched jobs."""
         db = get_careerpilot_database()
 
         candidate = await db["candidates"].find_one({"app_user_id": user_id})
         if not candidate:
+            logger.info("No candidate found for app_user_id=%s", user_id)
             return []
 
         cursor = db["jobs"].find({"candidate_id": str(candidate["_id"])})
         jobs = await cursor.to_list(length=100)
         for job in jobs:
             job["_id"] = str(job["_id"])
+        logger.info("Found %d jobs for app_user_id=%s", len(jobs), user_id)
         return jobs
 
 

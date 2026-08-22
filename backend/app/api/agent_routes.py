@@ -1,4 +1,4 @@
-from fastapi import APIRouter, UploadFile, File, Depends
+from fastapi import APIRouter, UploadFile, File, Depends, HTTPException
 
 from app.auth.dependencies import get_current_user
 from app.utils.file_validation import validate_resume_file
@@ -15,18 +15,18 @@ async def trigger_agent(file: UploadFile = File(...), current_user=Depends(get_c
     file_bytes = await file.read()
     try:
         await agent_service.trigger_job_discovery(
-            str(current_user["_id"]),  # or current_user.id, depending on your auth setup
+            str(current_user["_id"]),
             file_bytes,
             file.filename,
             file.content_type,
         )
     except AgentServiceError as exc:
         raise HTTPException(status_code=502, detail=str(exc))
-    return {"status": "triggered"}
+    return success_response("Agent triggered", data={"status": "triggered"})
 
 
-@router.get("/jobs/{candidate_id}")
-async def get_jobs(candidate_id: str, current_user: dict = Depends(get_current_user)):
-    """Fetch jobs the agent has found for a given candidate_id."""
-    jobs = await agent_service.get_matched_jobs(candidate_id)
+@router.get("/jobs/{user_id}")
+async def get_jobs(user_id: str, current_user: dict = Depends(get_current_user)):
+    """Fetch jobs the agent has found for the candidate linked to this app user."""
+    jobs = await agent_service.get_matched_jobs(user_id)
     return success_response("Jobs fetched", data=jobs)

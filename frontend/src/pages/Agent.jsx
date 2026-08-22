@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Sidebar from "../components/Sidebar";
 import TriggerAgentCard from "../components/TriggerAgentCard";
 import JobCard from "../components/JobCard";
@@ -7,25 +7,50 @@ import api from "../lib/api";
 export default function Agent() {
   const [jobs, setJobs] = useState([]);
   const [loadingJobs, setLoadingJobs] = useState(false);
-  const [triggered, setTriggered] = useState(false);
+  const [error, setError] = useState(null);
   const user = JSON.parse(localStorage.getItem("user") || "{}");
 
-  const handleTriggered = () => {
-    setTriggered(true);
-    // Job discovery runs asynchronously in n8n, so give it a moment before checking
-    setTimeout(() => loadJobs(), 8000);
-  };
-
   const loadJobs = async () => {
+    if (!user?.id) {
+      console.warn("No user.id found in localStorage — can't fetch jobs");
+      return;
+    }
+
     setLoadingJobs(true);
+    setError(null);
+
     try {
       const res = await api.get(`/agent/jobs/${user.id}`);
-      setJobs(res.data || []);
+
+      // Log the raw response so we can see exactly what the backend sent back
+      console.log("Raw /agent/jobs response:", res.data);
+
+      // Handle both possible shapes defensively:
+      // { success, message, data: [...] }  OR  a plain array [...]
+      const jobList = Array.isArray(res.data)
+        ? res.data
+        : Array.isArray(res.data?.data)
+        ? res.data.data
+        : [];
+
+      console.log(`Parsed ${jobList.length} jobs`);
+      setJobs(jobList);
     } catch (err) {
       console.error("Failed to load jobs", err);
+      setError(err?.response?.data?.message || err.message || "Failed to load jobs");
     } finally {
       setLoadingJobs(false);
     }
+  };
+
+  // Fetch jobs as soon as the page loads, not just right after a trigger
+  useEffect(() => {
+    loadJobs();
+  }, []);
+
+  const handleTriggered = () => {
+    // Give n8n a moment to run Job Discovery, then fetch again
+    setTimeout(() => loadJobs(), 8000);
   };
 
   return (
@@ -46,18 +71,28 @@ export default function Agent() {
 
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-semibold text-ink">Matched jobs</h2>
-          {jobs.length > 0 && <span className="text-sm text-muted">{jobs.length} found</span>}
+          <div className="flex items-center gap-3">
+            {jobs.length > 0 && <span className="text-sm text-muted">{jobs.length} found</span>}
+            <button
+              onClick={loadJobs}
+              className="text-xs px-3 py-1 rounded-full bg-sage/15 text-sage-dark hover:bg-sage/25 transition-colors"
+            >
+              Refresh
+            </button>
+          </div>
         </div>
 
-        {!triggered ? (
-          <div className="glass-card p-8 text-center">
-            <p className="text-muted text-sm">Upload a resume above to see matched jobs here</p>
-          </div>
-        ) : loadingJobs ? (
+        {loadingJobs ? (
           <p className="text-muted text-sm">Looking for matches...</p>
+        ) : error ? (
+          <div className="glass-card p-8 text-center">
+            <p className="text-red-500 text-sm">Error: {error}</p>
+          </div>
         ) : jobs.length === 0 ? (
           <div className="glass-card p-8 text-center">
-            <p className="text-muted text-sm">No matches yet — this can take a minute. Try refreshing.</p>
+            <p className="text-muted text-sm">
+              No matches yet — upload a resume above, or click Refresh if you just did.
+            </p>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -66,7 +101,12 @@ export default function Agent() {
                 key={job._id}
                 title={job.job_title}
                 employer={job.employer_name}
-                location={job.job_is_remote ? "Remote" : [job.job_city, job.job_state].filter(Boolean).join(", ") || "Location not specified"}
+                location={
+                  job.job_is_remote
+                    ? "Remote"
+                    : [job.job_city, job.job_state].filter(Boolean).join(", ") ||
+                      "Location not specified"
+                }
                 applyLink={job.job_apply_link}
                 publisher={job.job_publisher}
               />
