@@ -6,8 +6,10 @@ from app.api.profile_routes import router as profile_router
 from app.api.planner_routes import router as planner_router
 from fastapi.middleware.cors import CORSMiddleware
 from app.api.chatbot_routes import router as chatbot_router
+from app.api.agent_routes import router as agent_router
 app = FastAPI(title="AI Resume Analyzer & Mock Interview API")
 
+app.include_router(agent_router)
 app.include_router(auth_router)
 app.include_router(resume_router)
 app.include_router(interview_router)

@@ -25,14 +25,15 @@ class AIServiceError(Exception):
 
 class AIService:
     """
-    Single reusable client for all Ollama interactions.
+    Single reusable client for all Groq interactions.
     Every feature (resume analysis, interview questions, evaluations) should
-    go through this class instead of calling httpx against Ollama directly.
+    go through this class instead of calling httpx against Groq directly.
     """
 
     def __init__(self):
-        self.base_url = settings.ollama_url
-        self.model = settings.ollama_model
+        self.base_url = settings.groq_url
+        self.model = settings.groq_model
+        self.api_key = settings.groq_api_key
 
     @staticmethod
     def load_prompt(template_name: str, **kwargs) -> str:
@@ -53,34 +54,33 @@ class AIService:
         timeout: float = DEFAULT_TIMEOUT_SECONDS,
         max_tokens: int = 800,
     ) -> str:
-        """Send a prompt to Ollama and return the raw text response (non-streaming)."""
+        """Send a prompt to Groq and return the raw text response (non-streaming)."""
         payload = {
-    "model": self.model,
-    "prompt": prompt,
-    "stream": False,
-    "options": {
-        "temperature": temperature,
-        "num_predict": max_tokens,
-    },
-}
+            "model": self.model,
+            "messages": [{"role": "user", "content": prompt}],
+            "temperature": temperature,
+            "max_tokens": max_tokens,
+        }
+        headers = {
+            "Authorization": f"Bearer {self.api_key}",
+            "Content-Type": "application/json",
+        }
 
         last_error: Optional[Exception] = None
         for attempt in range(1, MAX_RETRIES + 2):  # initial try + retries
             try:
                 async with httpx.AsyncClient(timeout=timeout) as client:
-                    print("URL:", self.base_url)
-                    print("Payload:", payload)      
-                    response = await client.post(self.base_url, json=payload)
+                    response = await client.post(self.base_url, json=payload, headers=headers)
                     response.raise_for_status()
                     data = response.json()
-                    return data.get("response", "").strip()
+                    return data["choices"][0]["message"]["content"].strip()
             except (httpx.HTTPError, httpx.TimeoutException) as exc:
                 last_error = exc
-                logger.exception("Ollama generate() attempt %d failed", attempt)
+                logger.exception("Groq generate() attempt %d failed", attempt)
                 if attempt <= MAX_RETRIES:
                     await asyncio.sleep(RETRY_BACKOFF_SECONDS * attempt)
 
-        logger.error("Ollama generate() failed after %d attempts", MAX_RETRIES + 1)
+        logger.error("Groq generate() failed after %d attempts", MAX_RETRIES + 1)
         raise AIServiceError(f"AI generation failed: {last_error}")
 
     async def stream(
@@ -89,32 +89,36 @@ class AIService:
         temperature: float = DEFAULT_TEMPERATURE,
         timeout: float = DEFAULT_TIMEOUT_SECONDS,
     ) -> AsyncGenerator[str, None]:
-        """Stream tokens from Ollama as they're generated. Yields text chunks."""
+        """Stream tokens from Groq as they're generated. Yields text chunks."""
         payload = {
-    "model": self.model,
-    "prompt": prompt,
-    "stream": False,
-    "options": {
-        "temperature": temperature,
-        "num_predict": 800,
-    },
-}
+            "model": self.model,
+            "messages": [{"role": "user", "content": prompt}],
+            "temperature": temperature,
+            "max_tokens": 800,
+            "stream": True,
+        }
+        headers = {
+            "Authorization": f"Bearer {self.api_key}",
+            "Content-Type": "application/json",
+        }
 
         try:
             async with httpx.AsyncClient(timeout=timeout) as client:
-                async with client.stream("POST", self.base_url, json=payload) as response:
+                async with client.stream("POST", self.base_url, json=payload, headers=headers) as response:
                     response.raise_for_status()
                     async for line in response.aiter_lines():
-                        if not line:
+                        if not line or not line.startswith("data: "):
                             continue
-                        chunk = json.loads(line)
-                        text_piece = chunk.get("response", "")
+                        data_str = line[len("data: "):]
+                        if data_str.strip() == "[DONE]":
+                            break
+                        chunk = json.loads(data_str)
+                        delta = chunk["choices"][0]["delta"]
+                        text_piece = delta.get("content", "")
                         if text_piece:
                             yield text_piece
-                        if chunk.get("done"):
-                            break
         except (httpx.HTTPError, httpx.TimeoutException) as exc:
-            logger.error("Ollama stream() failed: %s", exc)
+            logger.error("Groq stream() failed: %s", exc)
             raise AIServiceError(f"AI streaming failed: {exc}")
 
     async def json_generation(

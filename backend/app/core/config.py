@@ -14,13 +14,18 @@ class Settings(BaseSettings):
     jwt_refresh_expire_days: int = Field(default=7, alias="JWT_REFRESH_EXPIRE_DAYS")
 
     # Ollama
-    ollama_url: str = Field(default="http://localhost:11434/api/generate", alias="OLLAMA_URL")
-    ollama_model: str = Field(default="gemma3:4b", alias="OLLAMA_MODEL")
+    groq_api_key: str = Field(..., alias="GROQ_API_KEY")
+    groq_url: str = Field(default="https://api.groq.com/openai/v1/chat/completions", alias="GROQ_URL")
+    groq_model: str = Field(default="openai/gpt-oss-120b", alias="GROQ_MODEL")
 
     # Uploads
     upload_folder: str = Field(default="uploads", alias="UPLOAD_FOLDER")
     max_upload_size: int = Field(default=5 * 1024 * 1024, alias="MAX_UPLOAD_SIZE")  # 5MB
-
+    
+    # CareerPilot Agent integration
+    n8n_webhook_url: str = Field(..., alias="N8N_WEBHOOK_URL")
+    careerpilot_mongodb_url: str = Field(..., alias="CAREERPILOT_MONGODB_URL")
+    careerpilot_mongodb_db_name: str = Field(default="careerpilot", alias="CAREERPILOT_MONGODB_DB_NAME")
     class Config:
         env_file = ".env"
         populate_by_name = True

@@ -1,12 +1,13 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import {
-  LayoutDashboard, FileText, MessageSquare, Calendar, CheckSquare, Settings, LogOut,
+  LayoutDashboard, FileText, MessageSquare, Calendar, CheckSquare, Settings, LogOut, Bot,
 } from "lucide-react";
 
 const navItems = [
   { icon: LayoutDashboard, label: "Dashboard", path: "/dashboard" },
   { icon: FileText, label: "Resumes", path: "/resumes" },
   { icon: MessageSquare, label: "Interviews", path: "/interviews" },
+  { icon: Bot, label: "Job Agent", path: "/agent" },
   { icon: Calendar, label: "Planner", path: "/planner" },
   { icon: CheckSquare, label: "Todos", path: "/todos" },
   { icon: Settings, label: "Settings", path: "/settings" },

@@ -11,10 +11,12 @@ import Todos from "./pages/Todos";
 import Settings from "./pages/Settings";
 import ProtectedRoute from "./components/ProtectedRoute";
 import ChatWidget from "./components/ChatWidget";
+import Agent from "./pages/Agent";
 function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/agent" element={<ProtectedRoute><Agent /></ProtectedRoute>} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
