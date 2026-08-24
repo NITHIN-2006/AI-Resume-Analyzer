@@ -37,6 +37,7 @@ def build_dataset():
         X_train.append(bag_of_words(tokens, all_words))
         y_train.append(tags.index(tag))
 
+
     return np.array(X_train, dtype=np.float32), np.array(y_train), all_words, tags, intents
 
 

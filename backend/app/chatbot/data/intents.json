@@ -47,7 +47,7 @@
     },
     {
       "tag": "how_it_helps",
-      "patterns": ["how does this help me", "why should i use this", "what is the benefit", "how will this improve my chances"],
+      "patterns": ["how does this help me", "why should i use this", "what is the benefit", "how will this improve my chances", "why do i need this platform", "why do i need this", "what's in it for me", "why is this useful"],
       "responses": ["It helps you catch resume issues before recruiters or ATS systems do, and it lets you rehearse interview answers with objective feedback rather than guessing how you did. Both feedback loops are meant to be used repeatedly as you refine your resume and interview answers."]
     },
     {
@@ -56,19 +56,113 @@
       "responses": ["This platform doesn't involve any payment — it runs on local AI models, so there's no per-use cost."]
     },
     {
-      "tag": "fallback",
-      "patterns": [],
-      "responses": ["I'm not sure about that one. I can answer questions about the Resume Analyzer, Mock Interview, Planner, or how the platform can help your job search."]
+      "tag": "todo",
+      "patterns": ["what is the todo","how does the todo work","why should i use the todo"],
+      "responses": ["the todo helps your to maintain you important tasks and goals","the todo helps you prioritize your tasks based on your importance"]
     },
     {
-  "tag": "how_it_helps",
-  "patterns": ["how does this help me", "why should i use this", "what is the benefit", "how will this improve my chances", "why do i need this platform", "why do i need this", "what's in it for me", "why is this useful"],
-  "responses": ["It helps you catch resume issues before recruiters or ATS systems do, and it lets you rehearse interview answers with objective feedback rather than guessing how you did. Both feedback loops are meant to be used repeatedly as you refine your resume and interview answers."]
-},
-{
-    "tag":"todo",
-    "patterns":["what is the todo","how does the todo work","why should i use the todo"],
-    "responses":["the todo helps your to maintain you important tasks and goals","the todo helps you prioritize your tasks based on your importance"]
-}
+      "tag": "agent_what_is",
+      "patterns": [
+        "what is the agent",
+        "what does the job agent do",
+        "tell me about the agent",
+        "what is careerpilot",
+        "explain the job agent",
+        "what is the job discovery agent"
+      ],
+      "responses": [
+        "The Job Agent automatically searches for job openings that match your resume. Once you upload your resume, it analyzes your skills and target roles, then finds relevant listings for you.",
+        "CareerPilot is our built-in job discovery agent. It reads your resume, figures out what roles fit you best, and searches the web for matching openings automatically."
+      ]
+    },
+    {
+      "tag": "agent_how_to_use",
+      "patterns": [
+        "how do I use the agent",
+        "how do I find jobs",
+        "how does job matching work",
+        "how do I start the job agent",
+        "how do I trigger the agent",
+        "how can I get job recommendations"
+      ],
+      "responses": [
+        "Go to the Job Agent page and upload your resume. The agent will analyze it and start searching for jobs that match your skills and target roles automatically.",
+        "Just upload your resume on the Job Agent page — no extra setup needed. Matching jobs will appear there once the search finishes."
+      ]
+    },
+    {
+      "tag": "agent_how_long",
+      "patterns": [
+        "how long does the agent take",
+        "why haven't I gotten job matches yet",
+        "how long until I see jobs",
+        "is the agent slow",
+        "why is the job search taking so long"
+      ],
+      "responses": [
+        "Job discovery usually takes under a minute after you upload your resume. If nothing shows up right away, try clicking Refresh on the Job Agent page.",
+        "It typically only takes a short while to find matches. If it's been longer than a couple minutes, refresh the page or try uploading your resume again."
+      ]
+    },
+    {
+      "tag": "agent_job_sources",
+      "patterns": [
+        "where do the jobs come from",
+        "which job sites does the agent search",
+        "does the agent search linkedin",
+        "does the agent search indeed",
+        "what job boards are used"
+      ],
+      "responses": [
+        "The agent searches across multiple major job boards, including LinkedIn, Indeed, and Glassdoor, to find openings that match your profile.",
+        "Job listings are pulled from a range of sources like LinkedIn, Indeed, and Glassdoor, so you get a broad view of what's available."
+      ]
+    },
+    {
+      "tag": "agent_no_jobs_found",
+      "patterns": [
+        "no jobs found",
+        "I don't see any matches",
+        "the agent found nothing",
+        "why are there no job matches",
+        "empty job list"
+      ],
+      "responses": [
+        "If no matches appear yet, try refreshing the page — job discovery runs shortly after your resume is uploaded. Make sure your resume clearly lists your skills and the roles you're targeting, since that's what the agent uses to search.",
+        "This can happen if the search is still running or if your resume doesn't clearly state your target roles. Try refreshing, and consider adding a clear list of skills and desired roles to your resume."
+      ]
+    },
+    {
+      "tag": "agent_notifications",
+      "patterns": [
+        "will I get emailed about jobs",
+        "does the agent send emails",
+        "how do I get notified about new jobs",
+        "job notification email",
+        "will I be notified of new matches"
+      ],
+      "responses": [
+        "Yes — once new matching jobs are found, you'll receive an email digest summarizing them, so you don't have to keep checking manually.",
+        "The agent periodically emails you a summary of newly found job matches so you can stay updated without checking the site constantly."
+      ]
+    },
+    {
+      "tag": "agent_apply",
+      "patterns": [
+        "how do I apply to a job",
+        "can I apply through the agent",
+        "does the agent apply for me",
+        "how do I apply to matched jobs"
+      ],
+      "responses": [
+        "Each job card has an Apply link that takes you directly to the listing, where you can apply through the original job posting. The agent finds and organizes jobs for you, but you complete the application yourself.",
+        "The agent doesn't submit applications automatically — click Apply on any job card to go to the original listing and apply there directly."
+      ]
+    },
+    {
+      "tag": "fallback",
+      "patterns": [],
+      "responses": ["I'm not sure about that one. I can answer questions about the Resume Analyzer, Mock Interview, Planner, Job Agent, or how the platform can help your job search."]
+    }
   ]
 }
