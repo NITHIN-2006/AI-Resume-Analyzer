@@ -26,6 +26,19 @@ class AgentService:
             logger.error("Failed to trigger CareerPilot agent: %s", exc)
             raise AgentServiceError(f"Agent trigger failed: {exc}")
 
+    async def trigger_job_notification(self, user_id: str) -> None:
+        """Manually trigger the digest email for this user via Workflow 3's webhook."""
+        try:
+            async with httpx.AsyncClient(timeout=DEFAULT_TIMEOUT_SECONDS) as client:
+                response = await client.post(
+                    settings.n8n_notify_webhook_url,
+                    data={"user_id": user_id},
+                )
+                response.raise_for_status()
+        except httpx.HTTPError as exc:
+            logger.error("Failed to trigger job notification: %s", exc)
+            raise AgentServiceError(f"Notification trigger failed: {exc}")
+
     async def get_matched_jobs(self, user_id: str) -> list[dict]:
         """Find the candidate linked to this app user, then return their matched jobs."""
         db = get_careerpilot_database()

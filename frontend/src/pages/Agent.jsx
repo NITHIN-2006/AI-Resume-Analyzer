@@ -8,6 +8,7 @@ export default function Agent() {
   const [jobs, setJobs] = useState([]);
   const [loadingJobs, setLoadingJobs] = useState(false);
   const [error, setError] = useState(null);
+  const [sendingDigest, setSendingDigest] = useState(false);
   const user = JSON.parse(localStorage.getItem("user") || "{}");
 
   const loadJobs = async () => {
@@ -48,6 +49,21 @@ export default function Agent() {
     loadJobs();
   }, []);
 
+  const sendDigestNow = async () => {
+    setSendingDigest(true);
+    try {
+      await api.post("/agent/notify");
+      alert("Digest email triggered! Check your inbox in a moment.");
+      // Jobs get emailed then deleted by the workflow, so refresh the list
+      setTimeout(() => loadJobs(), 5000);
+    } catch (err) {
+      console.error("Failed to trigger digest", err);
+      alert("Failed to send digest.");
+    } finally {
+      setSendingDigest(false);
+    }
+  };
+
   const handleTriggered = () => {
     // Give n8n a moment to run Job Discovery, then fetch again
     setTimeout(() => loadJobs(), 8000);
@@ -73,6 +89,13 @@ export default function Agent() {
           <h2 className="text-lg font-semibold text-ink">Matched jobs</h2>
           <div className="flex items-center gap-3">
             {jobs.length > 0 && <span className="text-sm text-muted">{jobs.length} found</span>}
+            <button
+              onClick={sendDigestNow}
+              disabled={sendingDigest}
+              className="text-xs px-3 py-1 rounded-full bg-sage/15 text-sage-dark hover:bg-sage/25 transition-colors disabled:opacity-50"
+            >
+              {sendingDigest ? "Sending..." : "Send digest now"}
+            </button>
             <button
               onClick={loadJobs}
               className="text-xs px-3 py-1 rounded-full bg-sage/15 text-sage-dark hover:bg-sage/25 transition-colors"

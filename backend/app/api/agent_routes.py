@@ -25,6 +25,16 @@ async def trigger_agent(file: UploadFile = File(...), current_user=Depends(get_c
     return success_response("Agent triggered", data={"status": "triggered"})
 
 
+@router.post("/notify")
+async def trigger_notification(current_user=Depends(get_current_user)):
+    """Manually trigger a job-match digest email for the current user."""
+    try:
+        await agent_service.trigger_job_notification(str(current_user["_id"]))
+    except AgentServiceError as exc:
+        raise HTTPException(status_code=502, detail=str(exc))
+    return success_response("Digest triggered", data={"status": "triggered"})
+
+
 @router.get("/jobs/{user_id}")
 async def get_jobs(user_id: str, current_user: dict = Depends(get_current_user)):
     """Fetch jobs the agent has found for the candidate linked to this app user."""

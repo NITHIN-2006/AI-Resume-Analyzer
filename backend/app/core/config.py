@@ -24,6 +24,10 @@ class Settings(BaseSettings):
     
     # CareerPilot Agent integration
     n8n_webhook_url: str = Field(..., alias="N8N_WEBHOOK_URL")
+    n8n_notify_webhook_url: str = Field(
+        default="http://host.docker.internal:5678/webhook/send-digest",
+        alias="N8N_NOTIFY_WEBHOOK_URL",
+    )
     careerpilot_mongodb_url: str = Field(..., alias="CAREERPILOT_MONGODB_URL")
     careerpilot_mongodb_db_name: str = Field(default="careerpilot", alias="CAREERPILOT_MONGODB_DB_NAME")
     class Config:
